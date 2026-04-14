@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d5y3p5h5e7k1x"]
+
+[ext_resource type="GMBTScript" path="res://mbt/tests/runtime_api_3d/runtime_api_3d.mbt" id="1_mbt"]
+
+[node name="Root3D" type="Node3D"]
+script = ExtResource("1_mbt")
+mover_target_pos = Vector3(4, 5, 6)
+
+[node name="Mover3D" type="Node3D" parent="."]

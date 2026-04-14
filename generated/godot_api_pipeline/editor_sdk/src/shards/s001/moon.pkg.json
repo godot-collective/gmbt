@@ -1,0 +1,6 @@
+{
+  "import": [
+    "godot/api/shards/s000",
+    "godot/api/support"
+  ]
+}

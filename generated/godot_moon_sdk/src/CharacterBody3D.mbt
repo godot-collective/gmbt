@@ -1,0 +1,294 @@
+/// A 3D physics body specialized for characters moved by script.
+/// Inherits PhysicsBody3D.
+pub struct CharacterBody3D {}
+
+/// Allows to manually apply a snap to the floor regardless of the body's velocity. This
+/// function does nothing when returns true.
+pub fn CharacterBody3D::apply_floor_snap(self : CharacterBody3D) -> Unit {
+  panic()
+}
+
+/// Returns the floor's collision angle at the last collision point according to , which is by
+/// default. This value is always positive and only valid after calling and when returns true.
+pub fn CharacterBody3D::get_floor_angle(self : CharacterBody3D, up_direction : Vector3) -> Double {
+  panic()
+}
+
+/// Returns the collision normal of the floor at the last collision point. Only valid after
+/// calling and when returns true. Warning: The collision normal is not always the same as the
+/// surface normal.
+pub fn CharacterBody3D::get_floor_normal(self : CharacterBody3D) -> Vector3 {
+  panic()
+}
+
+/// Returns the last motion applied to the during the last call to . The movement can be split
+/// into multiple motions when sliding occurs, and this method return the last one, which is
+/// useful to retrieve the current direction of the movement.
+pub fn CharacterBody3D::get_last_motion(self : CharacterBody3D) -> Vector3 {
+  panic()
+}
+
+/// Returns a if a collision occurred. The returned value contains information about the latest
+/// collision that occurred during the last call to . Returns null if no collision occurred. See
+/// also .
+pub fn CharacterBody3D::get_last_slide_collision(self : CharacterBody3D) -> KinematicCollision3D {
+  panic()
+}
+
+/// Returns the angular velocity of the platform at the last collision point. Only valid after
+/// calling .
+pub fn CharacterBody3D::get_platform_angular_velocity(self : CharacterBody3D) -> Vector3 {
+  panic()
+}
+
+/// Returns the linear velocity of the platform at the last collision point. Only valid after
+/// calling .
+pub fn CharacterBody3D::get_platform_velocity(self : CharacterBody3D) -> Vector3 {
+  panic()
+}
+
+/// Returns the travel (position delta) that occurred during the last call to .
+pub fn CharacterBody3D::get_position_delta(self : CharacterBody3D) -> Vector3 {
+  panic()
+}
+
+/// Returns the current real velocity since the last call to . For example, when you climb a
+/// slope, you will move diagonally even though the velocity is horizontal. This method returns
+/// the diagonal movement, as opposed to which returns the requested velocity.
+pub fn CharacterBody3D::get_real_velocity(self : CharacterBody3D) -> Vector3 {
+  panic()
+}
+
+/// Returns a , which contains information about a collision that occurred during the last call
+/// to . Since the body can collide several times in a single call to , you must specify the
+/// index of the collision in the range 0 to ( - 1). See also .
+pub fn CharacterBody3D::get_slide_collision(self : CharacterBody3D, slide_idx : Int) -> KinematicCollision3D {
+  panic()
+}
+
+/// Returns the number of times the body collided and changed direction during the last call to
+/// .
+pub fn CharacterBody3D::get_slide_collision_count(self : CharacterBody3D) -> Int {
+  panic()
+}
+
+/// Returns the collision normal of the wall at the last collision point. Only valid after
+/// calling and when returns true. Warning: The collision normal is not always the same as the
+/// surface normal.
+pub fn CharacterBody3D::get_wall_normal(self : CharacterBody3D) -> Vector3 {
+  panic()
+}
+
+/// Returns true if the body collided with the ceiling on the last call of . Otherwise, returns
+/// false. The and are used to determine whether a surface is "ceiling" or not.
+pub fn CharacterBody3D::is_on_ceiling(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+/// Returns true if the body collided only with the ceiling on the last call of . Otherwise,
+/// returns false. The and are used to determine whether a surface is "ceiling" or not.
+pub fn CharacterBody3D::is_on_ceiling_only(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+/// Returns true if the body collided with the floor on the last call of . Otherwise, returns
+/// false. The and are used to determine whether a surface is "floor" or not.
+pub fn CharacterBody3D::is_on_floor(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+/// Returns true if the body collided only with the floor on the last call of . Otherwise,
+/// returns false. The and are used to determine whether a surface is "floor" or not.
+pub fn CharacterBody3D::is_on_floor_only(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+/// Returns true if the body collided with a wall on the last call of . Otherwise, returns
+/// false. The and are used to determine whether a surface is "wall" or not.
+pub fn CharacterBody3D::is_on_wall(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+/// Returns true if the body collided only with a wall on the last call of . Otherwise, returns
+/// false. The and are used to determine whether a surface is "wall" or not.
+pub fn CharacterBody3D::is_on_wall_only(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+/// Moves the body based on . If the body collides with another, it will slide along the other
+/// body rather than stop immediately. If the other body is a or , it will also be affected by
+/// the motion of the other body. You can use this to make moving and rotating platforms, or to
+/// make nodes push other nodes. This method should be used in (or in a method called by ), as
+/// it uses the physics step's delta value automatically in calculations. Otherwise, the
+/// simulation will run at an incorrect speed. Modifies if a slide collision occurred. To get
+/// the latest collision call , for more detailed information about collisions that occurred,
+/// use . When the body touches a moving platform, the platform's velocity is automatically
+/// added to the body motion. If a collision occurs due to the platform's motion, it will always
+/// be first in the slide collisions. Returns true if the body collided, otherwise, returns
+/// false.
+pub fn CharacterBody3D::move_and_slide(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+/// If true, the body will be able to move on the floor only. This option avoids to be able to
+/// walk on walls, it will however allow to slide down along them.
+pub fn CharacterBody3D::is_floor_block_on_wall_enabled(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+pub fn CharacterBody3D::set_floor_block_on_wall_enabled(self : CharacterBody3D, floor_block_on_wall : Bool) -> Unit {
+  panic()
+}
+
+/// If false (by default), the body will move faster on downward slopes and slower on upward
+/// slopes. If true, the body will always move at the same speed on the ground no matter the
+/// slope. Note that you need to use to stick along a downward slope at constant speed.
+pub fn CharacterBody3D::is_floor_constant_speed_enabled(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+pub fn CharacterBody3D::set_floor_constant_speed_enabled(self : CharacterBody3D, floor_constant_speed : Bool) -> Unit {
+  panic()
+}
+
+/// Maximum angle (in radians) where a slope is still considered a floor (or a ceiling), rather
+/// than a wall, when calling . The default value equals 45 degrees.
+pub fn CharacterBody3D::get_floor_max_angle(self : CharacterBody3D) -> Double {
+  panic()
+}
+
+pub fn CharacterBody3D::set_floor_max_angle(self : CharacterBody3D, floor_max_angle : Double) -> Unit {
+  panic()
+}
+
+/// Sets a snapping distance. When set to a value different from 0.0, the body is kept attached
+/// to slopes when calling . The snapping vector is determined by the given distance along the
+/// opposite direction of the . As long as the snapping vector is in contact with the ground and
+/// the body moves against , the body will remain attached to the surface. Snapping is not
+/// applied if the body moves along , meaning it contains vertical rising velocity, so it will
+/// be able to detach from the ground when jumping or when the body is pushed up by something.
+/// If you want to apply a snap without taking into account the velocity, use .
+pub fn CharacterBody3D::get_floor_snap_length(self : CharacterBody3D) -> Double {
+  panic()
+}
+
+pub fn CharacterBody3D::set_floor_snap_length(self : CharacterBody3D, floor_snap_length : Double) -> Unit {
+  panic()
+}
+
+/// If true, the body will not slide on slopes when calling when the body is standing still. If
+/// false, the body will slide on floor's slopes when applies a downward force.
+pub fn CharacterBody3D::is_floor_stop_on_slope_enabled(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+pub fn CharacterBody3D::set_floor_stop_on_slope_enabled(self : CharacterBody3D, floor_stop_on_slope : Bool) -> Unit {
+  panic()
+}
+
+/// Maximum number of times the body can change direction before it stops when calling . Must be
+/// greater than zero.
+pub fn CharacterBody3D::get_max_slides(self : CharacterBody3D) -> Int {
+  panic()
+}
+
+pub fn CharacterBody3D::set_max_slides(self : CharacterBody3D, max_slides : Int) -> Unit {
+  panic()
+}
+
+/// Sets the motion mode which defines the behavior of .
+pub fn CharacterBody3D::get_motion_mode(self : CharacterBody3D) -> Int {
+  panic()
+}
+
+pub fn CharacterBody3D::set_motion_mode(self : CharacterBody3D, motion_mode : Int) -> Unit {
+  panic()
+}
+
+/// Collision layers that will be included for detecting floor bodies that will act as moving
+/// platforms to be followed by the . By default, all floor bodies are detected and propagate
+/// their velocity.
+pub fn CharacterBody3D::get_platform_floor_layers(self : CharacterBody3D) -> Int {
+  panic()
+}
+
+pub fn CharacterBody3D::set_platform_floor_layers(self : CharacterBody3D, platform_floor_layers : Int) -> Unit {
+  panic()
+}
+
+/// Sets the behavior to apply when you leave a moving platform. By default, to be physically
+/// accurate, when you leave the last platform velocity is applied.
+pub fn CharacterBody3D::get_platform_on_leave(self : CharacterBody3D) -> Int {
+  panic()
+}
+
+pub fn CharacterBody3D::set_platform_on_leave(self : CharacterBody3D, platform_on_leave : Int) -> Unit {
+  panic()
+}
+
+/// Collision layers that will be included for detecting wall bodies that will act as moving
+/// platforms to be followed by the . By default, all wall bodies are ignored.
+pub fn CharacterBody3D::get_platform_wall_layers(self : CharacterBody3D) -> Int {
+  panic()
+}
+
+pub fn CharacterBody3D::set_platform_wall_layers(self : CharacterBody3D, platform_wall_layers : Int) -> Unit {
+  panic()
+}
+
+/// Extra margin used for collision recovery when calling . If the body is at least this close
+/// to another body, it will consider them to be colliding and will be pushed away before
+/// performing the actual motion. A higher value means it's more flexible for detecting
+/// collision, which helps with consistently detecting walls and floors. A lower value forces
+/// the collision algorithm to use more exact detection, so it can be used in cases that
+/// specifically require precision, e.g at very low scale to avoid visible jittering, or for
+/// stability with a stack of character bodies.
+pub fn CharacterBody3D::get_safe_margin(self : CharacterBody3D) -> Double {
+  panic()
+}
+
+pub fn CharacterBody3D::set_safe_margin(self : CharacterBody3D, safe_margin : Double) -> Unit {
+  panic()
+}
+
+/// If true, during a jump against the ceiling, the body will slide, if false it will be stopped
+/// and will fall vertically.
+pub fn CharacterBody3D::is_slide_on_ceiling_enabled(self : CharacterBody3D) -> Bool {
+  panic()
+}
+
+pub fn CharacterBody3D::set_slide_on_ceiling_enabled(self : CharacterBody3D, slide_on_ceiling : Bool) -> Unit {
+  panic()
+}
+
+/// Vector pointing upwards, used to determine what is a wall and what is a floor (or a ceiling)
+/// when calling . Defaults to . As the vector will be normalized it can't be equal to , if you
+/// want all collisions to be reported as walls, consider using as .
+pub fn CharacterBody3D::get_up_direction(self : CharacterBody3D) -> Vector3 {
+  panic()
+}
+
+pub fn CharacterBody3D::set_up_direction(self : CharacterBody3D, up_direction : Vector3) -> Unit {
+  panic()
+}
+
+/// Current velocity vector (typically meters per second), used and modified during calls to .
+/// Note: A common mistake is setting this property to the desired velocity multiplied by delta,
+/// which produces a motion vector (typically in meters).
+pub fn CharacterBody3D::get_velocity(self : CharacterBody3D) -> Vector3 {
+  panic()
+}
+
+pub fn CharacterBody3D::set_velocity(self : CharacterBody3D, velocity : Vector3) -> Unit {
+  panic()
+}
+
+/// Minimum angle (in radians) where the body is allowed to slide when it encounters a wall. The
+/// default value equals 15 degrees. When is , it only affects movement if is true.
+pub fn CharacterBody3D::get_wall_min_slide_angle(self : CharacterBody3D) -> Double {
+  panic()
+}
+
+pub fn CharacterBody3D::set_wall_min_slide_angle(self : CharacterBody3D, wall_min_slide_angle : Double) -> Unit {
+  panic()
+}

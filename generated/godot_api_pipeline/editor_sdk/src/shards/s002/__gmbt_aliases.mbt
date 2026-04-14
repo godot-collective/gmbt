@@ -1,0 +1,43 @@
+/// Generated dependency aliases for shard s002.
+
+pub type AudioFrame = @godot/api/support.AudioFrame
+pub type CaretInfo = @godot/api/support.CaretInfo
+pub type ConstGDExtensionInitializationFunction = @godot/api/support.ConstGDExtensionInitializationFunction
+pub type ConstGlyph = @godot/api/support.ConstGlyph
+pub type ConstUint8_t = @godot/api/support.ConstUint8_t
+pub type ConstVoid = @godot/api/support.ConstVoid
+pub type GDExtensionInitializationFunction = @godot/api/support.GDExtensionInitializationFunction
+pub type Glyph = @godot/api/support.Glyph
+pub type Int32_t = @godot/api/support.Int32_t
+pub type PhysicsServer2DExtensionMotionResult = @godot/api/support.PhysicsServer2DExtensionMotionResult
+pub type PhysicsServer2DExtensionRayResult = @godot/api/support.PhysicsServer2DExtensionRayResult
+pub type PhysicsServer2DExtensionShapeRestInfo = @godot/api/support.PhysicsServer2DExtensionShapeRestInfo
+pub type PhysicsServer2DExtensionShapeResult = @godot/api/support.PhysicsServer2DExtensionShapeResult
+pub type PhysicsServer3DExtensionMotionResult = @godot/api/support.PhysicsServer3DExtensionMotionResult
+pub type PhysicsServer3DExtensionRayResult = @godot/api/support.PhysicsServer3DExtensionRayResult
+pub type PhysicsServer3DExtensionShapeRestInfo = @godot/api/support.PhysicsServer3DExtensionShapeRestInfo
+pub type PhysicsServer3DExtensionShapeResult = @godot/api/support.PhysicsServer3DExtensionShapeResult
+pub type ScriptLanguageExtensionProfilingInfo = @godot/api/support.ScriptLanguageExtensionProfilingInfo
+pub type Uint8_t = @godot/api/support.Uint8_t
+pub type Void = @godot/api/support.Void
+
+pub type Callable = @godot/api/shards/s000.Callable
+pub type Dictionary = @godot/api/shards/s000.Dictionary
+pub type EngineProfiler = @godot/api/shards/s001.EngineProfiler
+pub type MainLoop = @godot/api/shards/s000.MainLoop
+pub type Object = @godot/api/shards/s000.Object
+pub type PackedByteArray = @godot/api/shards/s000.PackedByteArray
+pub type PackedFloat32Array = @godot/api/shards/s000.PackedFloat32Array
+pub type PackedStringArray = @godot/api/shards/s000.PackedStringArray
+pub type PackedVector3Array = @godot/api/shards/s000.PackedVector3Array
+pub type PacketPeer = @godot/api/shards/s001.PacketPeer
+pub type Projection = @godot/api/shards/s000.Projection
+pub type RDTextureFormat = @godot/api/shards/s001.RDTextureFormat
+pub type RID = @godot/api/shards/s000.RID
+pub type Rect2i = @godot/api/shards/s000.Rect2i
+pub type RefCounted = @godot/api/shards/s000.RefCounted
+pub type StringName = @godot/api/shards/s000.StringName
+pub type Transform3D = @godot/api/shards/s000.Transform3D
+pub type Variant = @godot/api/shards/s000.Variant
+pub type Vector2i = @godot/api/shards/s000.Vector2i
+pub type Vector3 = @godot/api/shards/s000.Vector3

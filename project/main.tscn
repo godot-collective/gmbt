@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://gmbt_main_scene"]
+
+[ext_resource type="GMBTScript" path="res://mbt/main.mbt" id="1_mbt"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_mbt")

@@ -1,0 +1,14 @@
+{
+  "name": "godot/api",
+  "version": "0.1.0",
+  "readme": "README.md",
+  "repository": "",
+  "license": "Apache-2.0",
+  "keywords": [
+    "godot",
+    "moonbit",
+    "gmbt"
+  ],
+  "description": "Generated Godot MoonBit editor SDK",
+  "source": "src"
+}

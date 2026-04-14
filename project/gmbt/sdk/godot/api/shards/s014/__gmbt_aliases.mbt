@@ -1,0 +1,45 @@
+/// Generated dependency aliases for shard s014.
+
+pub type AudioFrame = @gmbt/sdk/godot/api/support.AudioFrame
+pub type CaretInfo = @gmbt/sdk/godot/api/support.CaretInfo
+pub type ConstGDExtensionInitializationFunction = @gmbt/sdk/godot/api/support.ConstGDExtensionInitializationFunction
+pub type ConstGlyph = @gmbt/sdk/godot/api/support.ConstGlyph
+pub type ConstUint8_t = @gmbt/sdk/godot/api/support.ConstUint8_t
+pub type ConstVoid = @gmbt/sdk/godot/api/support.ConstVoid
+pub type GDExtensionInitializationFunction = @gmbt/sdk/godot/api/support.GDExtensionInitializationFunction
+pub type Glyph = @gmbt/sdk/godot/api/support.Glyph
+pub type Int32_t = @gmbt/sdk/godot/api/support.Int32_t
+pub type PhysicsServer2DExtensionMotionResult = @gmbt/sdk/godot/api/support.PhysicsServer2DExtensionMotionResult
+pub type PhysicsServer2DExtensionRayResult = @gmbt/sdk/godot/api/support.PhysicsServer2DExtensionRayResult
+pub type PhysicsServer2DExtensionShapeRestInfo = @gmbt/sdk/godot/api/support.PhysicsServer2DExtensionShapeRestInfo
+pub type PhysicsServer2DExtensionShapeResult = @gmbt/sdk/godot/api/support.PhysicsServer2DExtensionShapeResult
+pub type PhysicsServer3DExtensionMotionResult = @gmbt/sdk/godot/api/support.PhysicsServer3DExtensionMotionResult
+pub type PhysicsServer3DExtensionRayResult = @gmbt/sdk/godot/api/support.PhysicsServer3DExtensionRayResult
+pub type PhysicsServer3DExtensionShapeRestInfo = @gmbt/sdk/godot/api/support.PhysicsServer3DExtensionShapeRestInfo
+pub type PhysicsServer3DExtensionShapeResult = @gmbt/sdk/godot/api/support.PhysicsServer3DExtensionShapeResult
+pub type ScriptLanguageExtensionProfilingInfo = @gmbt/sdk/godot/api/support.ScriptLanguageExtensionProfilingInfo
+pub type Uint8_t = @gmbt/sdk/godot/api/support.Uint8_t
+pub type Void = @gmbt/sdk/godot/api/support.Void
+
+pub type Camera3D = @gmbt/sdk/godot/api/shards/s003.Camera3D
+pub type Dictionary = @gmbt/sdk/godot/api/shards/s000.Dictionary
+pub type Node3D = @gmbt/sdk/godot/api/shards/s003.Node3D
+pub type NodePath = @gmbt/sdk/godot/api/shards/s000.NodePath
+pub type Object = @gmbt/sdk/godot/api/shards/s000.Object
+pub type PackedFloat32Array = @gmbt/sdk/godot/api/shards/s000.PackedFloat32Array
+pub type PackedFloat64Array = @gmbt/sdk/godot/api/shards/s000.PackedFloat64Array
+pub type PackedStringArray = @gmbt/sdk/godot/api/shards/s000.PackedStringArray
+pub type PackedVector2Array = @gmbt/sdk/godot/api/shards/s000.PackedVector2Array
+pub type PackedVector3Array = @gmbt/sdk/godot/api/shards/s000.PackedVector3Array
+pub type Plane = @gmbt/sdk/godot/api/shards/s000.Plane
+pub type Projection = @gmbt/sdk/godot/api/shards/s000.Projection
+pub type RID = @gmbt/sdk/godot/api/shards/s000.RID
+pub type Rect2 = @gmbt/sdk/godot/api/shards/s000.Rect2
+pub type Rect2i = @gmbt/sdk/godot/api/shards/s000.Rect2i
+pub type RefCounted = @gmbt/sdk/godot/api/shards/s000.RefCounted
+pub type SkeletonModifier3D = @gmbt/sdk/godot/api/shards/s009.SkeletonModifier3D
+pub type StringName = @gmbt/sdk/godot/api/shards/s000.StringName
+pub type Transform3D = @gmbt/sdk/godot/api/shards/s000.Transform3D
+pub type Variant = @gmbt/sdk/godot/api/shards/s000.Variant
+pub type Vector2 = @gmbt/sdk/godot/api/shards/s000.Vector2
+pub type Vector3 = @gmbt/sdk/godot/api/shards/s000.Vector3

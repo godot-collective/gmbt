@@ -1,0 +1,8 @@
+{
+  "script_path": "D:\\Dev\\self\\moonbitlang\\gmbt\\moonprobe\\sample_ready.mbt",
+  "dll_path": "D:\\Dev\\self\\moonbitlang\\gmbt\\moonprobe\\compiled_sample\\script.dll",
+  "has_ready": true,
+  "exports": [
+    "gmbt_call_ready"
+  ]
+}

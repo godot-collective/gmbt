@@ -1,0 +1,5 @@
+{
+  "import": [
+    "gmbt/sdk/godot/api"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "link": {
+    "native": {
+      "exports": ["gmbt_magic", "gmbt_add"],
+      "cc-flags": "-c"
+    }
+  }
+}

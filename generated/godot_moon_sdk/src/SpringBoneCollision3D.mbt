@@ -1,0 +1,44 @@
+/// A base class of the collision that interacts with .
+/// Inherits Node3D.
+pub struct SpringBoneCollision3D {}
+
+/// Get parent node of the parent if found.
+pub fn SpringBoneCollision3D::get_skeleton(self : SpringBoneCollision3D) -> Skeleton3D {
+  panic()
+}
+
+/// The index of the attached bone.
+pub fn SpringBoneCollision3D::get_bone(self : SpringBoneCollision3D) -> Int {
+  panic()
+}
+
+pub fn SpringBoneCollision3D::set_bone(self : SpringBoneCollision3D, bone : Int) -> Unit {
+  panic()
+}
+
+/// The name of the attached bone.
+pub fn SpringBoneCollision3D::get_bone_name(self : SpringBoneCollision3D) -> String {
+  panic()
+}
+
+pub fn SpringBoneCollision3D::set_bone_name(self : SpringBoneCollision3D, bone_name : String) -> Unit {
+  panic()
+}
+
+/// The offset of the position from 's pose position.
+pub fn SpringBoneCollision3D::get_position_offset(self : SpringBoneCollision3D) -> Vector3 {
+  panic()
+}
+
+pub fn SpringBoneCollision3D::set_position_offset(self : SpringBoneCollision3D, position_offset : Vector3) -> Unit {
+  panic()
+}
+
+/// The offset of the rotation from 's pose rotation.
+pub fn SpringBoneCollision3D::get_rotation_offset(self : SpringBoneCollision3D) -> Quaternion {
+  panic()
+}
+
+pub fn SpringBoneCollision3D::set_rotation_offset(self : SpringBoneCollision3D, rotation_offset : Quaternion) -> Unit {
+  panic()
+}

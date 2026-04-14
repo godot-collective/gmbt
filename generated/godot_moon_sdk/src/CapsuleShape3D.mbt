@@ -1,0 +1,36 @@
+/// A 3D capsule shape used for physics collision.
+/// Inherits Shape3D.
+pub struct CapsuleShape3D {}
+
+/// The capsule's full height, including the hemispheres. Note: The of a capsule must be at
+/// least twice its . Otherwise, the capsule becomes a sphere. If the is less than twice the ,
+/// the properties adjust to a valid value.
+pub fn CapsuleShape3D::get_height(self : CapsuleShape3D) -> Double {
+  panic()
+}
+
+pub fn CapsuleShape3D::set_height(self : CapsuleShape3D, height : Double) -> Unit {
+  panic()
+}
+
+/// The capsule's height, excluding the hemispheres. This is the height of the central
+/// cylindrical part in the middle of the capsule, and is the distance between the centers of
+/// the two hemispheres. This is a wrapper for .
+pub fn CapsuleShape3D::get_mid_height(self : CapsuleShape3D) -> Double {
+  panic()
+}
+
+pub fn CapsuleShape3D::set_mid_height(self : CapsuleShape3D, mid_height : Double) -> Unit {
+  panic()
+}
+
+/// The capsule's radius. Note: The of a capsule cannot be greater than half of its . Otherwise,
+/// the capsule becomes a sphere. If the is greater than half of the , the properties adjust to
+/// a valid value.
+pub fn CapsuleShape3D::get_radius(self : CapsuleShape3D) -> Double {
+  panic()
+}
+
+pub fn CapsuleShape3D::set_radius(self : CapsuleShape3D, radius : Double) -> Unit {
+  panic()
+}

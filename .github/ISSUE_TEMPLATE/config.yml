@@ -1,0 +1,10 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Godot community channels
+    url: https://godotengine.org/community
+    about: Engine/runtime questions that are not specific to gmbt are usually better handled in the wider Godot community.
+
+  - name: MoonBit documentation
+    url: https://docs.moonbitlang.com/
+    about: Language syntax and core toolchain questions are usually answered in the MoonBit documentation.

@@ -1,0 +1,3686 @@
+{
+  "version": 3,
+  "internal_package": "gmbt_runtime",
+  "public_package": "gmbt",
+  "public_sdk_imports": [
+    {
+      "package": "gmbt/sdk/godot",
+      "types": [
+        "Vector2",
+        "Vector3"
+      ]
+    }
+  ],
+  "public_types": [
+    {
+      "name": "Object"
+    },
+    {
+      "name": "Node"
+    },
+    {
+      "name": "CanvasItem"
+    },
+    {
+      "name": "Control"
+    },
+    {
+      "name": "Label"
+    },
+    {
+      "name": "LineEdit"
+    },
+    {
+      "name": "BaseButton"
+    },
+    {
+      "name": "Button"
+    },
+    {
+      "name": "Range"
+    },
+    {
+      "name": "Node2D"
+    },
+    {
+      "name": "Node3D"
+    }
+  ],
+  "externs": [
+    {
+      "name": "current_owner_id",
+      "params": [],
+      "return_type": "UInt64",
+      "symbol": "gmbt_current_owner_id",
+      "host_decl": "GMBT_HOST_IMPORT uint64_t gmbt_host_current_owner_id(void *owner_ptr);",
+      "shim_definition": "uint64_t gmbt_current_owner_id(void) { return gmbt_host_current_owner_id(gmbt_current_owner); }"
+    },
+    {
+      "name": "get_node_id",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "UInt64",
+      "symbol": "gmbt_get_node_id",
+      "borrow": "path",
+      "host_decl": "GMBT_HOST_IMPORT uint64_t gmbt_host_get_node_id(uint64_t object_id, const uint16_t *data, int32_t len);",
+      "shim_definition": "uint64_t gmbt_get_node_id(uint64_t object_id, moonbit_string_t path) { return gmbt_host_get_node_id(object_id, path, Moonbit_array_length(path)); }"
+    },
+    {
+      "name": "is_instance_valid_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Bool",
+      "symbol": "gmbt_is_instance_valid",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_is_instance_valid(uint64_t object_id);",
+      "shim_definition": "int32_t gmbt_is_instance_valid(uint64_t object_id) { return gmbt_host_is_instance_valid(object_id); }"
+    },
+    {
+      "name": "object_get_class_name_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "String",
+      "symbol": "gmbt_object_get_class_name",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_object_get_class_name(uint64_t object_id, const uint16_t **data, int32_t *len);",
+      "shim_definition": "moonbit_string_t gmbt_object_get_class_name(uint64_t object_id) {\n  const uint16_t *data = NULL;\n  int32_t len = 0;\n  if (!gmbt_host_object_get_class_name(object_id, &data, &len) || data == NULL || len < 0) {\n    return moonbit_make_string_raw(0);\n  }\n  moonbit_string_t value = moonbit_make_string_raw(len);\n  if (len > 0) { memcpy(value, data, sizeof(uint16_t) * len); }\n  return value;\n}"
+    },
+    {
+      "name": "object_is_class_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "symbol": "gmbt_object_is_class",
+      "borrow": "class_name",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_object_is_class(uint64_t object_id, const uint16_t *data, int32_t len);",
+      "shim_definition": "int32_t gmbt_object_is_class(uint64_t object_id, moonbit_string_t class_name) { return gmbt_host_object_is_class(object_id, class_name, Moonbit_array_length(class_name)); }"
+    },
+    {
+      "name": "node_get_parent_id_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "UInt64",
+      "symbol": "gmbt_node_get_parent_id",
+      "host_decl": "GMBT_HOST_IMPORT uint64_t gmbt_host_node_get_parent_id(uint64_t object_id);",
+      "shim_definition": "uint64_t gmbt_node_get_parent_id(uint64_t object_id) { return gmbt_host_node_get_parent_id(object_id); }"
+    },
+    {
+      "name": "node_is_inside_tree_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Bool",
+      "symbol": "gmbt_node_is_inside_tree",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_node_is_inside_tree(uint64_t object_id);",
+      "shim_definition": "int32_t gmbt_node_is_inside_tree(uint64_t object_id) { return gmbt_host_node_is_inside_tree(object_id); }"
+    },
+    {
+      "name": "node_queue_free_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_node_queue_free",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_node_queue_free(uint64_t object_id);",
+      "shim_definition": "void gmbt_node_queue_free(uint64_t object_id) { gmbt_host_node_queue_free(object_id); }"
+    },
+    {
+      "name": "canvas_item_show_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_canvas_item_show",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_canvas_item_show(uint64_t object_id);",
+      "shim_definition": "void gmbt_canvas_item_show(uint64_t object_id) { gmbt_host_canvas_item_show(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_canvas_item_show(uint64_t object_id) {\n\tCanvasItem *canvas_item_object = Object::cast_to<CanvasItem>(ObjectDB::get_instance(object_id));\n\tif (canvas_item_object == nullptr) {\n\t\treturn;\n\t}\n\tcanvas_item_object->show();\n}"
+    },
+    {
+      "name": "canvas_item_hide_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_canvas_item_hide",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_canvas_item_hide(uint64_t object_id);",
+      "shim_definition": "void gmbt_canvas_item_hide(uint64_t object_id) { gmbt_host_canvas_item_hide(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_canvas_item_hide(uint64_t object_id) {\n\tCanvasItem *canvas_item_object = Object::cast_to<CanvasItem>(ObjectDB::get_instance(object_id));\n\tif (canvas_item_object == nullptr) {\n\t\treturn;\n\t}\n\tcanvas_item_object->hide();\n}"
+    },
+    {
+      "name": "canvas_item_is_visible_in_tree_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Bool",
+      "symbol": "gmbt_canvas_item_is_visible_in_tree",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_canvas_item_is_visible_in_tree(uint64_t object_id);",
+      "shim_definition": "int32_t gmbt_canvas_item_is_visible_in_tree(uint64_t object_id) { return gmbt_host_canvas_item_is_visible_in_tree(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) int32_t gmbt_host_canvas_item_is_visible_in_tree(uint64_t object_id) {\n\tCanvasItem *canvas_item_object = Object::cast_to<CanvasItem>(ObjectDB::get_instance(object_id));\n\treturn canvas_item_object != nullptr && canvas_item_object->is_visible_in_tree() ? 1 : 0;\n}"
+    },
+    {
+      "name": "canvas_item_queue_redraw_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_canvas_item_queue_redraw",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_canvas_item_queue_redraw(uint64_t object_id);",
+      "shim_definition": "void gmbt_canvas_item_queue_redraw(uint64_t object_id) { gmbt_host_canvas_item_queue_redraw(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_canvas_item_queue_redraw(uint64_t object_id) {\n\tCanvasItem *canvas_item_object = Object::cast_to<CanvasItem>(ObjectDB::get_instance(object_id));\n\tif (canvas_item_object == nullptr) {\n\t\treturn;\n\t}\n\tcanvas_item_object->queue_redraw();\n}"
+    },
+    {
+      "name": "node2d_rotate_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "radians",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_node2d_rotate",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_node2d_rotate(uint64_t object_id, double radians);",
+      "shim_definition": "void gmbt_node2d_rotate(uint64_t object_id, double radians) { gmbt_host_node2d_rotate(object_id, radians); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_node2d_rotate(uint64_t object_id, double radians) {\n\tNode2D *node2d_object = Object::cast_to<Node2D>(ObjectDB::get_instance(object_id));\n\tif (node2d_object == nullptr) {\n\t\treturn;\n\t}\n\tnode2d_object->rotate(radians);\n}"
+    },
+    {
+      "name": "node3d_show_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_node3d_show",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_node3d_show(uint64_t object_id);",
+      "shim_definition": "void gmbt_node3d_show(uint64_t object_id) { gmbt_host_node3d_show(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_node3d_show(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\tif (node3d_object == nullptr) {\n\t\treturn;\n\t}\n\tnode3d_object->show();\n}"
+    },
+    {
+      "name": "node3d_hide_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_node3d_hide",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_node3d_hide(uint64_t object_id);",
+      "shim_definition": "void gmbt_node3d_hide(uint64_t object_id) { gmbt_host_node3d_hide(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_node3d_hide(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\tif (node3d_object == nullptr) {\n\t\treturn;\n\t}\n\tnode3d_object->hide();\n}"
+    },
+    {
+      "name": "node3d_is_visible_in_tree_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Bool",
+      "symbol": "gmbt_node3d_is_visible_in_tree",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_node3d_is_visible_in_tree(uint64_t object_id);",
+      "shim_definition": "int32_t gmbt_node3d_is_visible_in_tree(uint64_t object_id) { return gmbt_host_node3d_is_visible_in_tree(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) int32_t gmbt_host_node3d_is_visible_in_tree(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\treturn node3d_object != nullptr && node3d_object->is_visible_in_tree() ? 1 : 0;\n}"
+    },
+    {
+      "name": "control_get_position_x_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_control_get_position_x",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_control_get_position_x(uint64_t object_id);",
+      "shim_definition": "double gmbt_control_get_position_x(uint64_t object_id) { return gmbt_host_control_get_position_x(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_control_get_position_x(uint64_t object_id) {\n\tControl *control_object = Object::cast_to<Control>(ObjectDB::get_instance(object_id));\n\treturn control_object == nullptr ? 0.0 : control_object->get_position().x;\n}"
+    },
+    {
+      "name": "control_get_position_y_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_control_get_position_y",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_control_get_position_y(uint64_t object_id);",
+      "shim_definition": "double gmbt_control_get_position_y(uint64_t object_id) { return gmbt_host_control_get_position_y(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_control_get_position_y(uint64_t object_id) {\n\tControl *control_object = Object::cast_to<Control>(ObjectDB::get_instance(object_id));\n\treturn control_object == nullptr ? 0.0 : control_object->get_position().y;\n}"
+    },
+    {
+      "name": "control_set_position_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "x",
+          "type": "Double"
+        },
+        {
+          "name": "y",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_control_set_position",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_control_set_position(uint64_t object_id, double x, double y);",
+      "shim_definition": "void gmbt_control_set_position(uint64_t object_id, double x, double y) { gmbt_host_control_set_position(object_id, x, y); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_control_set_position(uint64_t object_id, double x, double y) {\n\tControl *control_object = Object::cast_to<Control>(ObjectDB::get_instance(object_id));\n\tif (control_object == nullptr) {\n\t\treturn;\n\t}\n\tcontrol_object->set_position(Vector2(x, y));\n}"
+    },
+    {
+      "name": "control_get_size_x_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_control_get_size_x",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_control_get_size_x(uint64_t object_id);",
+      "shim_definition": "double gmbt_control_get_size_x(uint64_t object_id) { return gmbt_host_control_get_size_x(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_control_get_size_x(uint64_t object_id) {\n\tControl *control_object = Object::cast_to<Control>(ObjectDB::get_instance(object_id));\n\treturn control_object == nullptr ? 0.0 : control_object->get_size().x;\n}"
+    },
+    {
+      "name": "control_get_size_y_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_control_get_size_y",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_control_get_size_y(uint64_t object_id);",
+      "shim_definition": "double gmbt_control_get_size_y(uint64_t object_id) { return gmbt_host_control_get_size_y(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_control_get_size_y(uint64_t object_id) {\n\tControl *control_object = Object::cast_to<Control>(ObjectDB::get_instance(object_id));\n\treturn control_object == nullptr ? 0.0 : control_object->get_size().y;\n}"
+    },
+    {
+      "name": "control_set_size_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "x",
+          "type": "Double"
+        },
+        {
+          "name": "y",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_control_set_size",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_control_set_size(uint64_t object_id, double x, double y);",
+      "shim_definition": "void gmbt_control_set_size(uint64_t object_id, double x, double y) { gmbt_host_control_set_size(object_id, x, y); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_control_set_size(uint64_t object_id, double x, double y) {\n\tControl *control_object = Object::cast_to<Control>(ObjectDB::get_instance(object_id));\n\tif (control_object == nullptr) {\n\t\treturn;\n\t}\n\tcontrol_object->set_size(Vector2(x, y));\n}"
+    },
+    {
+      "name": "canvas_item_is_visible_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Bool",
+      "symbol": "gmbt_canvas_item_is_visible",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_canvas_item_is_visible(uint64_t object_id);",
+      "shim_definition": "int32_t gmbt_canvas_item_is_visible(uint64_t object_id) { return gmbt_host_canvas_item_is_visible(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) int32_t gmbt_host_canvas_item_is_visible(uint64_t object_id) {\n\tCanvasItem *canvas_item_object = Object::cast_to<CanvasItem>(ObjectDB::get_instance(object_id));\n\treturn canvas_item_object == nullptr ? 0 : (canvas_item_object->is_visible()) ? 1 : 0;\n}"
+    },
+    {
+      "name": "canvas_item_set_visible_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "value",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_canvas_item_set_visible",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_canvas_item_set_visible(uint64_t object_id, int32_t value);",
+      "shim_definition": "void gmbt_canvas_item_set_visible(uint64_t object_id, int32_t value) { gmbt_host_canvas_item_set_visible(object_id, value); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_canvas_item_set_visible(uint64_t object_id, int32_t value) {\n\tCanvasItem *canvas_item_object = Object::cast_to<CanvasItem>(ObjectDB::get_instance(object_id));\n\tif (canvas_item_object == nullptr) {\n\t\treturn;\n\t}\n\tcanvas_item_object->set_visible(value != 0);\n}"
+    },
+    {
+      "name": "canvas_item_get_z_index_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Int",
+      "symbol": "gmbt_canvas_item_get_z_index",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_canvas_item_get_z_index(uint64_t object_id);",
+      "shim_definition": "int32_t gmbt_canvas_item_get_z_index(uint64_t object_id) { return gmbt_host_canvas_item_get_z_index(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) int32_t gmbt_host_canvas_item_get_z_index(uint64_t object_id) {\n\tCanvasItem *canvas_item_object = Object::cast_to<CanvasItem>(ObjectDB::get_instance(object_id));\n\treturn canvas_item_object == nullptr ? 0 : canvas_item_object->get_z_index();\n}"
+    },
+    {
+      "name": "canvas_item_set_z_index_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "value",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_canvas_item_set_z_index",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_canvas_item_set_z_index(uint64_t object_id, int32_t value);",
+      "shim_definition": "void gmbt_canvas_item_set_z_index(uint64_t object_id, int32_t value) { gmbt_host_canvas_item_set_z_index(object_id, value); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_canvas_item_set_z_index(uint64_t object_id, int32_t value) {\n\tCanvasItem *canvas_item_object = Object::cast_to<CanvasItem>(ObjectDB::get_instance(object_id));\n\tif (canvas_item_object == nullptr) {\n\t\treturn;\n\t}\n\tcanvas_item_object->set_z_index(value);\n}"
+    },
+    {
+      "name": "label_get_text_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "String",
+      "symbol": "gmbt_label_get_text",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_label_get_text(uint64_t object_id, const uint16_t **data, int32_t *len);",
+      "shim_definition": "moonbit_string_t gmbt_label_get_text(uint64_t object_id) {\n  const uint16_t *data = NULL;\n  int32_t len = 0;\n  if (!gmbt_host_label_get_text(object_id, &data, &len) || data == NULL || len < 0) {\n    return moonbit_make_string_raw(0);\n  }\n  moonbit_string_t value = moonbit_make_string_raw(len);\n  if (len > 0) { memcpy(value, data, sizeof(uint16_t) * len); }\n  return value;\n}",
+      "host_cpp_definition": "__declspec(dllexport) int32_t gmbt_host_label_get_text(uint64_t object_id, const uint16_t **data, int32_t *len) {\n\tLabel *label_object = Object::cast_to<Label>(ObjectDB::get_instance(object_id));\n\tif (label_object == nullptr || data == nullptr || len == nullptr) {\n\t\treturn 0;\n\t}\n\tconst String text = label_object->get_text();\n\tthread_local Char16String utf16_storage;\n\tutf16_storage = text.utf16();\n\t*data = reinterpret_cast<const uint16_t *>(utf16_storage.get_data());\n\t*len = text.length();\n\treturn 1;\n}"
+    },
+    {
+      "name": "label_set_text_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "value",
+          "type": "String"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_label_set_text",
+      "borrow": "value",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_label_set_text(uint64_t object_id, const uint16_t *data, int32_t len);",
+      "shim_definition": "void gmbt_label_set_text(uint64_t object_id, moonbit_string_t value) { gmbt_host_label_set_text(object_id, value, Moonbit_array_length(value)); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_label_set_text(uint64_t object_id, const uint16_t *data, int32_t len) {\n\tLabel *label_object = Object::cast_to<Label>(ObjectDB::get_instance(object_id));\n\tif (label_object == nullptr || data == nullptr || len < 0) {\n\t\treturn;\n\t}\n\tlabel_object->set_text(String::utf16(reinterpret_cast<const char16_t *>(data), len));\n}"
+    },
+    {
+      "name": "line_edit_get_text_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "String",
+      "symbol": "gmbt_line_edit_get_text",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_line_edit_get_text(uint64_t object_id, const uint16_t **data, int32_t *len);",
+      "shim_definition": "moonbit_string_t gmbt_line_edit_get_text(uint64_t object_id) {\n  const uint16_t *data = NULL;\n  int32_t len = 0;\n  if (!gmbt_host_line_edit_get_text(object_id, &data, &len) || data == NULL || len < 0) {\n    return moonbit_make_string_raw(0);\n  }\n  moonbit_string_t value = moonbit_make_string_raw(len);\n  if (len > 0) { memcpy(value, data, sizeof(uint16_t) * len); }\n  return value;\n}",
+      "host_cpp_definition": "__declspec(dllexport) int32_t gmbt_host_line_edit_get_text(uint64_t object_id, const uint16_t **data, int32_t *len) {\n\tLineEdit *line_edit_object = Object::cast_to<LineEdit>(ObjectDB::get_instance(object_id));\n\tif (line_edit_object == nullptr || data == nullptr || len == nullptr) {\n\t\treturn 0;\n\t}\n\tconst String text = line_edit_object->get_text();\n\tthread_local Char16String utf16_storage;\n\tutf16_storage = text.utf16();\n\t*data = reinterpret_cast<const uint16_t *>(utf16_storage.get_data());\n\t*len = text.length();\n\treturn 1;\n}"
+    },
+    {
+      "name": "line_edit_set_text_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "value",
+          "type": "String"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_line_edit_set_text",
+      "borrow": "value",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_line_edit_set_text(uint64_t object_id, const uint16_t *data, int32_t len);",
+      "shim_definition": "void gmbt_line_edit_set_text(uint64_t object_id, moonbit_string_t value) { gmbt_host_line_edit_set_text(object_id, value, Moonbit_array_length(value)); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_line_edit_set_text(uint64_t object_id, const uint16_t *data, int32_t len) {\n\tLineEdit *line_edit_object = Object::cast_to<LineEdit>(ObjectDB::get_instance(object_id));\n\tif (line_edit_object == nullptr || data == nullptr || len < 0) {\n\t\treturn;\n\t}\n\tline_edit_object->set_text(String::utf16(reinterpret_cast<const char16_t *>(data), len));\n}"
+    },
+    {
+      "name": "button_get_text_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "String",
+      "symbol": "gmbt_button_get_text",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_button_get_text(uint64_t object_id, const uint16_t **data, int32_t *len);",
+      "shim_definition": "moonbit_string_t gmbt_button_get_text(uint64_t object_id) {\n  const uint16_t *data = NULL;\n  int32_t len = 0;\n  if (!gmbt_host_button_get_text(object_id, &data, &len) || data == NULL || len < 0) {\n    return moonbit_make_string_raw(0);\n  }\n  moonbit_string_t value = moonbit_make_string_raw(len);\n  if (len > 0) { memcpy(value, data, sizeof(uint16_t) * len); }\n  return value;\n}",
+      "host_cpp_definition": "__declspec(dllexport) int32_t gmbt_host_button_get_text(uint64_t object_id, const uint16_t **data, int32_t *len) {\n\tButton *button_object = Object::cast_to<Button>(ObjectDB::get_instance(object_id));\n\tif (button_object == nullptr || data == nullptr || len == nullptr) {\n\t\treturn 0;\n\t}\n\tconst String text = button_object->get_text();\n\tthread_local Char16String utf16_storage;\n\tutf16_storage = text.utf16();\n\t*data = reinterpret_cast<const uint16_t *>(utf16_storage.get_data());\n\t*len = text.length();\n\treturn 1;\n}"
+    },
+    {
+      "name": "button_set_text_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "value",
+          "type": "String"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_button_set_text",
+      "borrow": "value",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_button_set_text(uint64_t object_id, const uint16_t *data, int32_t len);",
+      "shim_definition": "void gmbt_button_set_text(uint64_t object_id, moonbit_string_t value) { gmbt_host_button_set_text(object_id, value, Moonbit_array_length(value)); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_button_set_text(uint64_t object_id, const uint16_t *data, int32_t len) {\n\tButton *button_object = Object::cast_to<Button>(ObjectDB::get_instance(object_id));\n\tif (button_object == nullptr || data == nullptr || len < 0) {\n\t\treturn;\n\t}\n\tbutton_object->set_text(String::utf16(reinterpret_cast<const char16_t *>(data), len));\n}"
+    },
+    {
+      "name": "range_get_value_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_range_get_value",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_range_get_value(uint64_t object_id);",
+      "shim_definition": "double gmbt_range_get_value(uint64_t object_id) { return gmbt_host_range_get_value(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_range_get_value(uint64_t object_id) {\n\tRange *range_object = Object::cast_to<Range>(ObjectDB::get_instance(object_id));\n\treturn range_object == nullptr ? 0.0 : range_object->get_value();\n}"
+    },
+    {
+      "name": "range_set_value_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "value",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_range_set_value",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_range_set_value(uint64_t object_id, double value);",
+      "shim_definition": "void gmbt_range_set_value(uint64_t object_id, double value) { gmbt_host_range_set_value(object_id, value); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_range_set_value(uint64_t object_id, double value) {\n\tRange *range_object = Object::cast_to<Range>(ObjectDB::get_instance(object_id));\n\tif (range_object == nullptr) {\n\t\treturn;\n\t}\n\trange_object->set_value(value);\n}"
+    },
+    {
+      "name": "node2d_get_position_x_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node2d_get_position_x",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node2d_get_position_x(uint64_t object_id);",
+      "shim_definition": "double gmbt_node2d_get_position_x(uint64_t object_id) { return gmbt_host_node2d_get_position_x(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node2d_get_position_x(uint64_t object_id) {\n\tNode2D *node2d_object = Object::cast_to<Node2D>(ObjectDB::get_instance(object_id));\n\treturn node2d_object == nullptr ? 0.0 : node2d_object->get_position().x;\n}"
+    },
+    {
+      "name": "node2d_get_position_y_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node2d_get_position_y",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node2d_get_position_y(uint64_t object_id);",
+      "shim_definition": "double gmbt_node2d_get_position_y(uint64_t object_id) { return gmbt_host_node2d_get_position_y(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node2d_get_position_y(uint64_t object_id) {\n\tNode2D *node2d_object = Object::cast_to<Node2D>(ObjectDB::get_instance(object_id));\n\treturn node2d_object == nullptr ? 0.0 : node2d_object->get_position().y;\n}"
+    },
+    {
+      "name": "node2d_set_position_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "x",
+          "type": "Double"
+        },
+        {
+          "name": "y",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_node2d_set_position",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_node2d_set_position(uint64_t object_id, double x, double y);",
+      "shim_definition": "void gmbt_node2d_set_position(uint64_t object_id, double x, double y) { gmbt_host_node2d_set_position(object_id, x, y); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_node2d_set_position(uint64_t object_id, double x, double y) {\n\tNode2D *node2d_object = Object::cast_to<Node2D>(ObjectDB::get_instance(object_id));\n\tif (node2d_object == nullptr) {\n\t\treturn;\n\t}\n\tnode2d_object->set_position(Vector2(x, y));\n}"
+    },
+    {
+      "name": "node2d_get_rotation_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node2d_get_rotation",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node2d_get_rotation(uint64_t object_id);",
+      "shim_definition": "double gmbt_node2d_get_rotation(uint64_t object_id) { return gmbt_host_node2d_get_rotation(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node2d_get_rotation(uint64_t object_id) {\n\tNode2D *node2d_object = Object::cast_to<Node2D>(ObjectDB::get_instance(object_id));\n\treturn node2d_object == nullptr ? 0.0 : node2d_object->get_rotation();\n}"
+    },
+    {
+      "name": "node2d_set_rotation_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "value",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_node2d_set_rotation",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_node2d_set_rotation(uint64_t object_id, double value);",
+      "shim_definition": "void gmbt_node2d_set_rotation(uint64_t object_id, double value) { gmbt_host_node2d_set_rotation(object_id, value); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_node2d_set_rotation(uint64_t object_id, double value) {\n\tNode2D *node2d_object = Object::cast_to<Node2D>(ObjectDB::get_instance(object_id));\n\tif (node2d_object == nullptr) {\n\t\treturn;\n\t}\n\tnode2d_object->set_rotation(value);\n}"
+    },
+    {
+      "name": "node3d_get_position_x_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node3d_get_position_x",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node3d_get_position_x(uint64_t object_id);",
+      "shim_definition": "double gmbt_node3d_get_position_x(uint64_t object_id) { return gmbt_host_node3d_get_position_x(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node3d_get_position_x(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\treturn node3d_object == nullptr ? 0.0 : node3d_object->get_position().x;\n}"
+    },
+    {
+      "name": "node3d_get_position_y_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node3d_get_position_y",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node3d_get_position_y(uint64_t object_id);",
+      "shim_definition": "double gmbt_node3d_get_position_y(uint64_t object_id) { return gmbt_host_node3d_get_position_y(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node3d_get_position_y(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\treturn node3d_object == nullptr ? 0.0 : node3d_object->get_position().y;\n}"
+    },
+    {
+      "name": "node3d_get_position_z_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node3d_get_position_z",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node3d_get_position_z(uint64_t object_id);",
+      "shim_definition": "double gmbt_node3d_get_position_z(uint64_t object_id) { return gmbt_host_node3d_get_position_z(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node3d_get_position_z(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\treturn node3d_object == nullptr ? 0.0 : node3d_object->get_position().z;\n}"
+    },
+    {
+      "name": "node3d_set_position_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "x",
+          "type": "Double"
+        },
+        {
+          "name": "y",
+          "type": "Double"
+        },
+        {
+          "name": "z",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_node3d_set_position",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_node3d_set_position(uint64_t object_id, double x, double y, double z);",
+      "shim_definition": "void gmbt_node3d_set_position(uint64_t object_id, double x, double y, double z) { gmbt_host_node3d_set_position(object_id, x, y, z); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_node3d_set_position(uint64_t object_id, double x, double y, double z) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\tif (node3d_object == nullptr) {\n\t\treturn;\n\t}\n\tnode3d_object->set_position(Vector3(x, y, z));\n}"
+    },
+    {
+      "name": "node3d_get_rotation_x_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node3d_get_rotation_x",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node3d_get_rotation_x(uint64_t object_id);",
+      "shim_definition": "double gmbt_node3d_get_rotation_x(uint64_t object_id) { return gmbt_host_node3d_get_rotation_x(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node3d_get_rotation_x(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\treturn node3d_object == nullptr ? 0.0 : node3d_object->get_rotation().x;\n}"
+    },
+    {
+      "name": "node3d_get_rotation_y_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node3d_get_rotation_y",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node3d_get_rotation_y(uint64_t object_id);",
+      "shim_definition": "double gmbt_node3d_get_rotation_y(uint64_t object_id) { return gmbt_host_node3d_get_rotation_y(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node3d_get_rotation_y(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\treturn node3d_object == nullptr ? 0.0 : node3d_object->get_rotation().y;\n}"
+    },
+    {
+      "name": "node3d_get_rotation_z_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node3d_get_rotation_z",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node3d_get_rotation_z(uint64_t object_id);",
+      "shim_definition": "double gmbt_node3d_get_rotation_z(uint64_t object_id) { return gmbt_host_node3d_get_rotation_z(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node3d_get_rotation_z(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\treturn node3d_object == nullptr ? 0.0 : node3d_object->get_rotation().z;\n}"
+    },
+    {
+      "name": "node3d_set_rotation_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "x",
+          "type": "Double"
+        },
+        {
+          "name": "y",
+          "type": "Double"
+        },
+        {
+          "name": "z",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_node3d_set_rotation",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_node3d_set_rotation(uint64_t object_id, double x, double y, double z);",
+      "shim_definition": "void gmbt_node3d_set_rotation(uint64_t object_id, double x, double y, double z) { gmbt_host_node3d_set_rotation(object_id, x, y, z); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_node3d_set_rotation(uint64_t object_id, double x, double y, double z) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\tif (node3d_object == nullptr) {\n\t\treturn;\n\t}\n\tnode3d_object->set_rotation(Vector3(x, y, z));\n}"
+    },
+    {
+      "name": "node3d_get_scale_x_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node3d_get_scale_x",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node3d_get_scale_x(uint64_t object_id);",
+      "shim_definition": "double gmbt_node3d_get_scale_x(uint64_t object_id) { return gmbt_host_node3d_get_scale_x(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node3d_get_scale_x(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\treturn node3d_object == nullptr ? 0.0 : node3d_object->get_scale().x;\n}"
+    },
+    {
+      "name": "node3d_get_scale_y_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node3d_get_scale_y",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node3d_get_scale_y(uint64_t object_id);",
+      "shim_definition": "double gmbt_node3d_get_scale_y(uint64_t object_id) { return gmbt_host_node3d_get_scale_y(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node3d_get_scale_y(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\treturn node3d_object == nullptr ? 0.0 : node3d_object->get_scale().y;\n}"
+    },
+    {
+      "name": "node3d_get_scale_z_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Double",
+      "symbol": "gmbt_node3d_get_scale_z",
+      "host_decl": "GMBT_HOST_IMPORT double gmbt_host_node3d_get_scale_z(uint64_t object_id);",
+      "shim_definition": "double gmbt_node3d_get_scale_z(uint64_t object_id) { return gmbt_host_node3d_get_scale_z(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) double gmbt_host_node3d_get_scale_z(uint64_t object_id) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\treturn node3d_object == nullptr ? 0.0 : node3d_object->get_scale().z;\n}"
+    },
+    {
+      "name": "node3d_set_scale_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "x",
+          "type": "Double"
+        },
+        {
+          "name": "y",
+          "type": "Double"
+        },
+        {
+          "name": "z",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_node3d_set_scale",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_node3d_set_scale(uint64_t object_id, double x, double y, double z);",
+      "shim_definition": "void gmbt_node3d_set_scale(uint64_t object_id, double x, double y, double z) { gmbt_host_node3d_set_scale(object_id, x, y, z); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_node3d_set_scale(uint64_t object_id, double x, double y, double z) {\n\tNode3D *node3d_object = Object::cast_to<Node3D>(ObjectDB::get_instance(object_id));\n\tif (node3d_object == nullptr) {\n\t\treturn;\n\t}\n\tnode3d_object->set_scale(Vector3(x, y, z));\n}"
+    },
+    {
+      "name": "base_button_is_pressed_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        }
+      ],
+      "return_type": "Bool",
+      "symbol": "gmbt_base_button_is_pressed",
+      "host_decl": "GMBT_HOST_IMPORT int32_t gmbt_host_base_button_is_pressed(uint64_t object_id);",
+      "shim_definition": "int32_t gmbt_base_button_is_pressed(uint64_t object_id) { return gmbt_host_base_button_is_pressed(object_id); }",
+      "host_cpp_definition": "__declspec(dllexport) int32_t gmbt_host_base_button_is_pressed(uint64_t object_id) {\n\tBaseButton *base_button_object = Object::cast_to<BaseButton>(ObjectDB::get_instance(object_id));\n\treturn base_button_object == nullptr ? 0 : (base_button_object->is_pressed()) ? 1 : 0;\n}"
+    },
+    {
+      "name": "base_button_set_pressed_raw",
+      "params": [
+        {
+          "name": "id",
+          "type": "UInt64"
+        },
+        {
+          "name": "value",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "symbol": "gmbt_base_button_set_pressed",
+      "host_decl": "GMBT_HOST_IMPORT void gmbt_host_base_button_set_pressed(uint64_t object_id, int32_t value);",
+      "shim_definition": "void gmbt_base_button_set_pressed(uint64_t object_id, int32_t value) { gmbt_host_base_button_set_pressed(object_id, value); }",
+      "host_cpp_definition": "__declspec(dllexport) void gmbt_host_base_button_set_pressed(uint64_t object_id, int32_t value) {\n\tBaseButton *base_button_object = Object::cast_to<BaseButton>(ObjectDB::get_instance(object_id));\n\tif (base_button_object == nullptr) {\n\t\treturn;\n\t}\n\tbase_button_object->set_pressed(value != 0);\n}"
+    }
+  ],
+  "public_functions": [
+    {
+      "name": "current_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: current_owner_id() }"
+      ]
+    },
+    {
+      "name": "current_node",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: current_owner_id() }"
+      ]
+    },
+    {
+      "name": "current_canvas_item",
+      "params": [],
+      "return_type": "CanvasItem",
+      "body": [
+        "{ id: current_owner_id() }"
+      ]
+    },
+    {
+      "name": "current_control",
+      "params": [],
+      "return_type": "Control",
+      "body": [
+        "{ id: current_owner_id() }"
+      ]
+    },
+    {
+      "name": "current_node2d",
+      "params": [],
+      "return_type": "Node2D",
+      "body": [
+        "{ id: current_owner_id() }"
+      ]
+    },
+    {
+      "name": "current_node3d",
+      "params": [],
+      "return_type": "Node3D",
+      "body": [
+        "{ id: current_owner_id() }"
+      ]
+    }
+  ],
+  "public_methods": [
+    {
+      "owner": "Object",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.id"
+      ]
+    },
+    {
+      "owner": "Object",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "is_instance_valid_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "Object",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "object_get_class_name_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "Object",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "object_is_class_raw(self.id, class_name)"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "as_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "as_node2d",
+      "params": [],
+      "return_type": "Node2D",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "as_canvas_item",
+      "params": [],
+      "return_type": "CanvasItem",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "as_control",
+      "params": [],
+      "return_type": "Control",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "as_label",
+      "params": [],
+      "return_type": "Label",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "as_line_edit",
+      "params": [],
+      "return_type": "LineEdit",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "as_base_button",
+      "params": [],
+      "return_type": "BaseButton",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "as_button",
+      "params": [],
+      "return_type": "Button",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "as_range",
+      "params": [],
+      "return_type": "Range",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "as_node3d",
+      "params": [],
+      "return_type": "Node3D",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.as_object().instance_id()"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_object().is_instance_valid()"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "self.as_object().class_name()"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "self.as_object().is_class(class_name)"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "get_node_any",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node",
+      "body": [
+        "{ id: get_node_id(self.id, path) }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "get_node",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node2D",
+      "body": [
+        "self.get_node_any(path).as_node2d()"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "get_parent",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: node_get_parent_id_raw(self.id) }"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "is_inside_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "node_is_inside_tree_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "Node",
+      "name": "queue_free",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "node_queue_free_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "as_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "as_node",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "as_control",
+      "params": [],
+      "return_type": "Control",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.as_node().instance_id()"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_node().is_instance_valid()"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "self.as_node().class_name()"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "self.as_node().is_class(class_name)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "get_node_any",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node",
+      "body": [
+        "self.as_node().get_node_any(path)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "get_node",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node2D",
+      "body": [
+        "self.as_node().get_node(path)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "get_parent",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "self.as_node().get_parent()"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "is_inside_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_node().is_inside_tree()"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "queue_free",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_node().queue_free()"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.get_z_index()"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "show",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "canvas_item_show_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "hide",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "canvas_item_hide_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "is_visible_in_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "canvas_item_is_visible_in_tree_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "queue_redraw",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "canvas_item_queue_redraw_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "is_visible",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "canvas_item_is_visible_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "set_visible",
+      "params": [
+        {
+          "name": "visible",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "canvas_item_set_visible_raw(self.id, visible)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "get_z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "canvas_item_get_z_index_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "CanvasItem",
+      "name": "set_z_index",
+      "params": [
+        {
+          "name": "z_index",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "canvas_item_set_z_index_raw(self.id, z_index)"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "as_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "as_node",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "as_canvas_item",
+      "params": [],
+      "return_type": "CanvasItem",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "as_label",
+      "params": [],
+      "return_type": "Label",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "as_line_edit",
+      "params": [],
+      "return_type": "LineEdit",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "as_base_button",
+      "params": [],
+      "return_type": "BaseButton",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "as_button",
+      "params": [],
+      "return_type": "Button",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "as_range",
+      "params": [],
+      "return_type": "Range",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.as_canvas_item().instance_id()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_canvas_item().is_instance_valid()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "self.as_canvas_item().class_name()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "self.as_canvas_item().is_class(class_name)"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "get_node_any",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node",
+      "body": [
+        "self.as_canvas_item().get_node_any(path)"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "get_node",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node2D",
+      "body": [
+        "self.as_canvas_item().get_node(path)"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "get_parent",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "self.as_canvas_item().get_parent()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "is_inside_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_canvas_item().is_inside_tree()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "queue_free",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().queue_free()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_canvas_item().z_index()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "show",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().show()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "hide",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().hide()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "is_visible_in_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_canvas_item().is_visible_in_tree()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "queue_redraw",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().queue_redraw()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "is_visible",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_canvas_item().is_visible()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "set_visible",
+      "params": [
+        {
+          "name": "visible",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().set_visible(visible)"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "get_z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_canvas_item().get_z_index()"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "set_z_index",
+      "params": [
+        {
+          "name": "z_index",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().set_z_index(z_index)"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "get_position",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "Vector2(control_get_position_x_raw(self.id), control_get_position_y_raw(self.id))"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "set_position",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "control_set_position_raw(self.id, position.x, position.y)"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "get_size",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "Vector2(control_get_size_x_raw(self.id), control_get_size_y_raw(self.id))"
+      ]
+    },
+    {
+      "owner": "Control",
+      "name": "set_size",
+      "params": [
+        {
+          "name": "size",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "control_set_size_raw(self.id, size.x, size.y)"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "as_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "as_node",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "as_canvas_item",
+      "params": [],
+      "return_type": "CanvasItem",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "as_control",
+      "params": [],
+      "return_type": "Control",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.as_control().instance_id()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_instance_valid()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "self.as_control().class_name()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_class(class_name)"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "get_node_any",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node",
+      "body": [
+        "self.as_control().get_node_any(path)"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "get_node",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node2D",
+      "body": [
+        "self.as_control().get_node(path)"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "get_parent",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "self.as_control().get_parent()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "is_inside_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_inside_tree()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "queue_free",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().queue_free()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_control().z_index()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "show",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().show()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "hide",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().hide()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "is_visible_in_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_visible_in_tree()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "queue_redraw",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().queue_redraw()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "is_visible",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_visible()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "set_visible",
+      "params": [
+        {
+          "name": "visible",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_visible(visible)"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "get_z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_control().get_z_index()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "set_z_index",
+      "params": [
+        {
+          "name": "z_index",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_z_index(z_index)"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "get_position",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "self.as_control().get_position()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "set_position",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_position(position)"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "get_size",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "self.as_control().get_size()"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "set_size",
+      "params": [
+        {
+          "name": "size",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_size(size)"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "get_text",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "label_get_text_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "Label",
+      "name": "set_text",
+      "params": [
+        {
+          "name": "text",
+          "type": "String"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "label_set_text_raw(self.id, text)"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "as_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "as_node",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "as_canvas_item",
+      "params": [],
+      "return_type": "CanvasItem",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "as_control",
+      "params": [],
+      "return_type": "Control",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.as_control().instance_id()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_instance_valid()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "self.as_control().class_name()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_class(class_name)"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "get_node_any",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node",
+      "body": [
+        "self.as_control().get_node_any(path)"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "get_node",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node2D",
+      "body": [
+        "self.as_control().get_node(path)"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "get_parent",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "self.as_control().get_parent()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "is_inside_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_inside_tree()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "queue_free",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().queue_free()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_control().z_index()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "show",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().show()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "hide",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().hide()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "is_visible_in_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_visible_in_tree()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "queue_redraw",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().queue_redraw()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "is_visible",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_visible()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "set_visible",
+      "params": [
+        {
+          "name": "visible",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_visible(visible)"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "get_z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_control().get_z_index()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "set_z_index",
+      "params": [
+        {
+          "name": "z_index",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_z_index(z_index)"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "get_position",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "self.as_control().get_position()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "set_position",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_position(position)"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "get_size",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "self.as_control().get_size()"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "set_size",
+      "params": [
+        {
+          "name": "size",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_size(size)"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "get_text",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "line_edit_get_text_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "LineEdit",
+      "name": "set_text",
+      "params": [
+        {
+          "name": "text",
+          "type": "String"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "line_edit_set_text_raw(self.id, text)"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "as_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "as_node",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "as_canvas_item",
+      "params": [],
+      "return_type": "CanvasItem",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "as_control",
+      "params": [],
+      "return_type": "Control",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.as_control().instance_id()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_instance_valid()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "self.as_control().class_name()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_class(class_name)"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "get_node_any",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node",
+      "body": [
+        "self.as_control().get_node_any(path)"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "get_node",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node2D",
+      "body": [
+        "self.as_control().get_node(path)"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "get_parent",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "self.as_control().get_parent()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "is_inside_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_inside_tree()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "queue_free",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().queue_free()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_control().z_index()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "show",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().show()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "hide",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().hide()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "is_visible_in_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_visible_in_tree()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "queue_redraw",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().queue_redraw()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "is_visible",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_visible()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "set_visible",
+      "params": [
+        {
+          "name": "visible",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_visible(visible)"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "get_z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_control().get_z_index()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "set_z_index",
+      "params": [
+        {
+          "name": "z_index",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_z_index(z_index)"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "get_position",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "self.as_control().get_position()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "set_position",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_position(position)"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "get_size",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "self.as_control().get_size()"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "set_size",
+      "params": [
+        {
+          "name": "size",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_size(size)"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "is_pressed",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "base_button_is_pressed_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "BaseButton",
+      "name": "set_pressed",
+      "params": [
+        {
+          "name": "pressed",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "base_button_set_pressed_raw(self.id, pressed)"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "as_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "as_node",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "as_canvas_item",
+      "params": [],
+      "return_type": "CanvasItem",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "as_control",
+      "params": [],
+      "return_type": "Control",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "as_base_button",
+      "params": [],
+      "return_type": "BaseButton",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.as_base_button().instance_id()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_base_button().is_instance_valid()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "self.as_base_button().class_name()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "self.as_base_button().is_class(class_name)"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "get_node_any",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node",
+      "body": [
+        "self.as_base_button().get_node_any(path)"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "get_node",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node2D",
+      "body": [
+        "self.as_base_button().get_node(path)"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "get_parent",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "self.as_base_button().get_parent()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "is_inside_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_base_button().is_inside_tree()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "queue_free",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_base_button().queue_free()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_base_button().z_index()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "show",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_base_button().show()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "hide",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_base_button().hide()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "is_visible_in_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_base_button().is_visible_in_tree()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "queue_redraw",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_base_button().queue_redraw()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "is_visible",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_base_button().is_visible()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "set_visible",
+      "params": [
+        {
+          "name": "visible",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_base_button().set_visible(visible)"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "get_z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_base_button().get_z_index()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "set_z_index",
+      "params": [
+        {
+          "name": "z_index",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_base_button().set_z_index(z_index)"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "get_position",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "self.as_base_button().get_position()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "set_position",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_base_button().set_position(position)"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "get_size",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "self.as_base_button().get_size()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "set_size",
+      "params": [
+        {
+          "name": "size",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_base_button().set_size(size)"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "is_pressed",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_base_button().is_pressed()"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "set_pressed",
+      "params": [
+        {
+          "name": "pressed",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_base_button().set_pressed(pressed)"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "get_text",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "button_get_text_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "Button",
+      "name": "set_text",
+      "params": [
+        {
+          "name": "text",
+          "type": "String"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "button_set_text_raw(self.id, text)"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "as_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "as_node",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "as_canvas_item",
+      "params": [],
+      "return_type": "CanvasItem",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "as_control",
+      "params": [],
+      "return_type": "Control",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.as_control().instance_id()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_instance_valid()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "self.as_control().class_name()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_class(class_name)"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "get_node_any",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node",
+      "body": [
+        "self.as_control().get_node_any(path)"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "get_node",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node2D",
+      "body": [
+        "self.as_control().get_node(path)"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "get_parent",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "self.as_control().get_parent()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "is_inside_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_inside_tree()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "queue_free",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().queue_free()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_control().z_index()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "show",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().show()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "hide",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().hide()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "is_visible_in_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_visible_in_tree()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "queue_redraw",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().queue_redraw()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "is_visible",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_control().is_visible()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "set_visible",
+      "params": [
+        {
+          "name": "visible",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_visible(visible)"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "get_z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_control().get_z_index()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "set_z_index",
+      "params": [
+        {
+          "name": "z_index",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_z_index(z_index)"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "get_position",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "self.as_control().get_position()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "set_position",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_position(position)"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "get_size",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "self.as_control().get_size()"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "set_size",
+      "params": [
+        {
+          "name": "size",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_control().set_size(size)"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "get_value",
+      "params": [],
+      "return_type": "Double",
+      "body": [
+        "range_get_value_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "Range",
+      "name": "set_value",
+      "params": [
+        {
+          "name": "value",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "range_set_value_raw(self.id, value)"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "as_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "as_node",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "as_canvas_item",
+      "params": [],
+      "return_type": "CanvasItem",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.as_canvas_item().instance_id()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_canvas_item().is_instance_valid()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "self.as_canvas_item().class_name()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "self.as_canvas_item().is_class(class_name)"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "get_node_any",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node",
+      "body": [
+        "self.as_canvas_item().get_node_any(path)"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "get_node",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node2D",
+      "body": [
+        "self.as_canvas_item().get_node(path)"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "get_parent",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "self.as_canvas_item().get_parent()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "is_inside_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_canvas_item().is_inside_tree()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "queue_free",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().queue_free()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_canvas_item().z_index()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "show",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().show()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "hide",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().hide()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "is_visible_in_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_canvas_item().is_visible_in_tree()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "queue_redraw",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().queue_redraw()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "is_visible",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_canvas_item().is_visible()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "set_visible",
+      "params": [
+        {
+          "name": "visible",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().set_visible(visible)"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "get_z_index",
+      "params": [],
+      "return_type": "Int",
+      "body": [
+        "self.as_canvas_item().get_z_index()"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "set_z_index",
+      "params": [
+        {
+          "name": "z_index",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "self.as_canvas_item().set_z_index(z_index)"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "rotate",
+      "params": [
+        {
+          "name": "radians",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "node2d_rotate_raw(self.id, radians)"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "get_position",
+      "params": [],
+      "return_type": "Vector2",
+      "body": [
+        "Vector2(node2d_get_position_x_raw(self.id), node2d_get_position_y_raw(self.id))"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "set_position",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector2"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "node2d_set_position_raw(self.id, position.x, position.y)"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "get_rotation",
+      "params": [],
+      "return_type": "Double",
+      "body": [
+        "node2d_get_rotation_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "Node2D",
+      "name": "set_rotation",
+      "params": [
+        {
+          "name": "rotation",
+          "type": "Double"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "node2d_set_rotation_raw(self.id, rotation)"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "as_object",
+      "params": [],
+      "return_type": "Object",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "as_node",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "{ id: self.id }"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "instance_id",
+      "params": [],
+      "return_type": "UInt64",
+      "body": [
+        "self.as_node().instance_id()"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "is_instance_valid",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_node().is_instance_valid()"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "class_name",
+      "params": [],
+      "return_type": "String",
+      "body": [
+        "self.as_node().class_name()"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "is_class",
+      "params": [
+        {
+          "name": "class_name",
+          "type": "String"
+        }
+      ],
+      "return_type": "Bool",
+      "body": [
+        "self.as_node().is_class(class_name)"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "get_node_any",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node",
+      "body": [
+        "self.as_node().get_node_any(path)"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "get_node",
+      "params": [
+        {
+          "name": "path",
+          "type": "String"
+        }
+      ],
+      "return_type": "Node2D",
+      "body": [
+        "self.as_node().get_node(path)"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "get_parent",
+      "params": [],
+      "return_type": "Node",
+      "body": [
+        "self.as_node().get_parent()"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "is_inside_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "self.as_node().is_inside_tree()"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "queue_free",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "self.as_node().queue_free()"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "show",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "node3d_show_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "hide",
+      "params": [],
+      "return_type": "Unit",
+      "body": [
+        "node3d_hide_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "is_visible_in_tree",
+      "params": [],
+      "return_type": "Bool",
+      "body": [
+        "node3d_is_visible_in_tree_raw(self.id)"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "get_position",
+      "params": [],
+      "return_type": "Vector3",
+      "body": [
+        "Vector3(node3d_get_position_x_raw(self.id), node3d_get_position_y_raw(self.id), node3d_get_position_z_raw(self.id))"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "set_position",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector3"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "node3d_set_position_raw(self.id, position.x, position.y, position.z)"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "get_rotation",
+      "params": [],
+      "return_type": "Vector3",
+      "body": [
+        "Vector3(node3d_get_rotation_x_raw(self.id), node3d_get_rotation_y_raw(self.id), node3d_get_rotation_z_raw(self.id))"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "set_rotation",
+      "params": [
+        {
+          "name": "rotation",
+          "type": "Vector3"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "node3d_set_rotation_raw(self.id, rotation.x, rotation.y, rotation.z)"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "get_scale",
+      "params": [],
+      "return_type": "Vector3",
+      "body": [
+        "Vector3(node3d_get_scale_x_raw(self.id), node3d_get_scale_y_raw(self.id), node3d_get_scale_z_raw(self.id))"
+      ]
+    },
+    {
+      "owner": "Node3D",
+      "name": "set_scale",
+      "params": [
+        {
+          "name": "scale",
+          "type": "Vector3"
+        }
+      ],
+      "return_type": "Unit",
+      "body": [
+        "node3d_set_scale_raw(self.id, scale.x, scale.y, scale.z)"
+      ]
+    }
+  ],
+  "public_exports": {
+    "types": [
+      "Object",
+      "Node",
+      "CanvasItem",
+      "Control",
+      "Label",
+      "LineEdit",
+      "BaseButton",
+      "Button",
+      "Range",
+      "Node2D",
+      "Node3D"
+    ],
+    "values": [
+      "current_object",
+      "current_node",
+      "current_canvas_item",
+      "current_control",
+      "current_node2d",
+      "current_node3d"
+    ]
+  }
+}

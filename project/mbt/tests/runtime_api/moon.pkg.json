@@ -1,0 +1,5 @@
+{
+  "import": [
+    "gmbt/runtime/gmbt"
+  ]
+}

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d05aknymllr1c"]
+
+[ext_resource type="GMBTScript" path="res://mbt/tests/rotate_scene/rotate_scene.mbt" id="1_mbt"]
+[ext_resource type="Texture2D" uid="uid://dbx66sovxd1" path="res://icon.svg" id="2_k2y2m"]
+
+[node name="Root" type="Node2D" unique_id=1418474348]
+script = ExtResource("1_mbt")
+rotation_speed_deg = 6.0
+
+[node name="Spinner" type="Node2D" parent="." unique_id=1843014817]
+position = Vector2(100, 100)
+
+[node name="Sprite2D" type="Sprite2D" parent="Spinner" unique_id=307608471]
+texture = ExtResource("2_k2y2m")
+
+[node name="Visual" type="Polygon2D" parent="Spinner" unique_id=1446115332]
+color = Color(0.98, 0.46, 0.22, 1)
+polygon = PackedVector2Array(0, -48, 18, 18, 0, 6, -18, 18)

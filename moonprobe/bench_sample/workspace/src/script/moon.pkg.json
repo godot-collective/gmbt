@@ -1,0 +1,10 @@
+{
+  "link": {
+    "native": {
+      "exports": [
+        "gmbtentryready"
+      ],
+      "cc-flags": "-c"
+    }
+  }
+}

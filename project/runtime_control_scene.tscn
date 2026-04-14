@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cv1e2qstjv4m1"]
+
+[ext_resource type="Script" uid="uid://ci137rjsofmb8" path="res://mbt/tests/runtime_control/runtime_control.mbt" id="1_mbt"]
+
+[node name="RootControl" type="Control" unique_id=1041013936]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_mbt")
+
+[node name="Panel" type="Control" parent="." unique_id=1264486367]
+anchors_preset = 0

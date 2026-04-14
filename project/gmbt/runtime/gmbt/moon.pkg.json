@@ -1,0 +1,6 @@
+{
+  "import": [
+    "gmbt/runtime/gmbt_runtime",
+    "gmbt/sdk/godot"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "import": [
+    "gmbt/sdk/godot/api/shards/s000",
+    "gmbt/sdk/godot/api/shards/s001",
+    "gmbt/sdk/godot/api/shards/s002",
+    "gmbt/sdk/godot/api/shards/s003",
+    "gmbt/sdk/godot/api/shards/s004",
+    "gmbt/sdk/godot/api/shards/s005",
+    "gmbt/sdk/godot/api/shards/s006",
+    "gmbt/sdk/godot/api/shards/s007",
+    "gmbt/sdk/godot/api/support"
+  ]
+}

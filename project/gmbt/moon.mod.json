@@ -1,0 +1,14 @@
+{
+  "name": "gmbt",
+  "version": "0.1.0",
+  "readme": "../README.md",
+  "repository": "",
+  "license": "Apache-2.0",
+  "keywords": [
+    "godot",
+    "moonbit",
+    "gmbt"
+  ],
+  "description": "Generated gmbt dependency module for runtime and editor SDK packages",
+  "source": "."
+}
